@@ -1,0 +1,11 @@
+name: biolum-abyss
+version: "0.1.0"
+description: "An animated Bioluminescent Abyss theme for Hermes Desktop: volumetric underwater light shafts, pulsing glowing jellyfish, a gliding distant whale silhouette, and a cursor-reactive boids school of luminous plankton behind your window, paired with a composer bubble stream, an Abyssal Beacon lantern, and a Glowing Coral Anemone. Includes Midnight Trench (dark) and Sunlit Reef Shallows (light) modes."
+author: NeoAiLabs
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

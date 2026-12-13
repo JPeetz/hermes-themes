@@ -1,0 +1,11 @@
+name: hyperspace-warp
+version: "0.1.0"
+description: "Hyperspace Cockpit theme for Hermes Desktop: a 3D parallax starfield behind your window that stretches into glowing warp streaks as you type and fires a 1-second Hyperspace Jump on Enter, while a procedural starfighter banks across the top of your message box zapping drifting asteroids with twin plasma bolts. Deep Space Bridge (dark) and Orbital Flight Deck (light)."
+author: NeoAiLabs
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

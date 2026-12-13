@@ -1,0 +1,11 @@
+name: sumie-koi
+version: "0.1.0"
+description: "A tranquil Japanese sumi-e ink-wash theme for Hermes Desktop: layered misty mountains over warm washi paper (light) or a midnight sumi pond (dark), two fluid articulated ink-brush koi swimming in organic curves with watercolor ripples, interactive lotus petals, a calligraphic Enter brushstroke flash, and vermilion hanko & ceramic tea bowl composer props."
+author: NeoAiLabs
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

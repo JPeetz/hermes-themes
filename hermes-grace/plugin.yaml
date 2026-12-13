@@ -1,0 +1,11 @@
+name: site-of-grace
+version: "0.1.0"
+description: "An atmospheric dark-fantasy Site of Grace theme for Hermes Desktop: a luminous swirling golden Site of Grace flickers before distant gothic ruins in Twilight Sanctuary (dark) and Erdtree Dawn (light) modes, while golden guidance wisps curve toward your message box as you type and Enter sweeps a golden rune shimmer across the composer. Unofficial community theme."
+author: NeoAiLabs
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

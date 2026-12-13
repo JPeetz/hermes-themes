@@ -1,0 +1,11 @@
+name: tokyo-rain
+version: "0.1.0"
+description: "A cozy lo-fi Tokyo Rain theme for Hermes Desktop: softly blurred Shibuya neon bokeh seen through an interactive rain-streaked glass window (Shibuya Rainy Night by dark, Golden Hour Balcony by light), while a sleeping calico cat curls up atop your message box beside a steaming ramen bowl and a neon-cycling lo-fi cassette deck."
+author: NeoAiLabs
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

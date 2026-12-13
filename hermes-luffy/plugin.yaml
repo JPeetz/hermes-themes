@@ -1,0 +1,11 @@
+name: hermes-grandline
+version: "0.1.0"
+description: "An animated One Piece theme for Hermes Desktop: the Going Merry sails across the Grand Line behind your window while pixel Luffy walks along the top of the message box — poke or swipe him off into the sea, open the treasure chest, or drop meat for him to chase. Unofficial; not affiliated with Nous Research."
+author: NeoAiLabs
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

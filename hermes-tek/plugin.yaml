@@ -1,0 +1,11 @@
+name: nous-teknium
+version: "0.1.0"
+description: "An animated Nous Research x Teknium ('Verdant Visor') theme for Hermes Desktop: the rotating Nous Research seal pulses over a neural loss-curve horizon behind your window while Teknium patrols the top of your message box — type to build coding aura, click the GPU rig for God Mode overclock, or drop a bug for an optic laser zap. Unofficial community theme."
+author: NeoAiLabs
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

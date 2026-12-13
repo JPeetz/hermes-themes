@@ -1,0 +1,11 @@
+name: magi-hud
+version: "0.1.0"
+description: "An animated MAGI Tactical HUD theme for Hermes Desktop: obsidian NERV Command & MAGI Lab Blueprint modes with an animated hexagonal sync grid, rotating MELCHIOR/BALTHASAR/CASPER topology rings, a live typing SYNC RATIO waveform console above your message box, AT-Field hex shockwaves on Enter, and tactile CALIBRATE / RED-ALERT switches."
+author: NeoAiLabs
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []
