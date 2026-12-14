@@ -115,15 +115,15 @@ const INK = {
     bgMid: '#eef3f8',
     bgBot: '#e4ecf4',
     scanline: 'rgba(27, 82, 153, 0.035)',
-    hexBase: 'rgba(27, 82, 153, 0.075)',
-    hexActive: 'rgba(27, 82, 153, 0.2)',
-    hexAlert: 'rgba(217, 72, 38, 0.28)',
-    hexCal: 'rgba(13, 126, 168, 0.26)',
-    ringPrimary: 'rgba(27, 82, 153, 0.28)',
-    ringSecondary: 'rgba(27, 82, 153, 0.14)',
-    ringCyan: 'rgba(13, 126, 168, 0.38)',
-    ringAlert: 'rgba(217, 72, 38, 0.48)',
-    label: 'rgba(26, 46, 74, 0.68)',
+    hexBase: 'rgba(27, 82, 153, 0.1)',
+    hexActive: 'rgba(27, 82, 153, 0.28)',
+    hexAlert: 'rgba(217, 72, 38, 0.34)',
+    hexCal: 'rgba(13, 126, 168, 0.32)',
+    ringPrimary: 'rgba(22, 74, 148, 0.46)',
+    ringSecondary: 'rgba(27, 82, 153, 0.25)',
+    ringCyan: 'rgba(13, 126, 168, 0.48)',
+    ringAlert: 'rgba(217, 72, 38, 0.56)',
+    label: 'rgba(20, 44, 78, 0.84)',
     labelAlert: 'rgba(204, 52, 24, 0.88)',
     labelCal: 'rgba(13, 110, 148, 0.88)',
     nodeFill: 'rgba(244, 247, 250, 0.9)',
@@ -350,7 +350,7 @@ function createStage(initialState) {
   const updateLedge = () => {
     const covered = root.hasAttribute('data-route-covered')
     landing = !covered && document.querySelector(EMPTY_MARK) !== null
-    targetDim = landing ? 1 : dark ? 0.25 : 0.27
+    targetDim = landing ? 1 : dark ? 0.25 : 0.74
 
     let found = null
     if (!covered && hudEnabled) {
@@ -544,11 +544,16 @@ function createStage(initialState) {
     g.setTransform(dpr, 0, 0, dpr, 0, 0)
 
     if (!dark) {
-      // Soft luminous wash + crisp drafting grid so painted daylight atrium stays serene & legible
-      g.fillStyle = 'rgba(244, 247, 250, 0.24)'
+      // Luminous radial blueprint mist in the center so the sunlit atrium frames the edges while UI text & MAGI hologram pop cleanly
+      const cxM = W > 960 ? W * 0.58 : W * 0.5
+      const centerMist = g.createRadialGradient(cxM, H * 0.42, 24, cxM, H * 0.44, Math.max(W, H) * 0.54)
+      centerMist.addColorStop(0, 'rgba(246, 250, 254, 0.46)')
+      centerMist.addColorStop(0.52, 'rgba(244, 248, 253, 0.26)')
+      centerMist.addColorStop(1, 'rgba(240, 246, 252, 0.06)')
+      g.fillStyle = centerMist
       g.fillRect(0, 0, W, H)
 
-      g.strokeStyle = 'rgba(27, 82, 153, 0.055)'
+      g.strokeStyle = 'rgba(27, 82, 153, 0.065)'
       g.lineWidth = 1
       const step = 32
       g.beginPath()

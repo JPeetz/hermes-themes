@@ -7,7 +7,7 @@
   Every theme supports **Dark & Light modes**, reacts smoothly to typing and clicks, stays lightweight and readable during active chats, and runs **100% offline** with zero network requests.
 
   [![Hermes Desktop](https://img.shields.io/badge/Hermes%20Desktop-%3E%3D0.22.2-1F6FEB?style=flat-square)](https://github.com/NousResearch/hermes-agent)
-  [![Themes](https://img.shields.io/badge/Themes-8-0E8A6D?style=flat-square)](#theme-catalog)
+  [![Themes](https://img.shields.io/badge/Themes-9-0E8A6D?style=flat-square)](#theme-catalog)
   [![Offline](https://img.shields.io/badge/Network%20Requests-Zero-6E40C9?style=flat-square)](#built-for-speed--readability)
   [![License: MIT](https://img.shields.io/badge/License-MIT-D97706?style=flat-square)](LICENSE)
 
@@ -31,6 +31,7 @@
 | [**Site of Grace**](#site-of-grace) | Twilight Sanctuary / Erdtree Dawn | `/skin site-of-grace` | Swirling golden Site of Grace before gothic ruins, curving typing guidance wisps, and a golden Enter rune shimmer. |
 | [**Sumi-e Koi**](#sumi-e-koi) | Midnight Sumi Pond / Washi Ink Wash | `/skin sumie-koi` | Misty ink-wash mountains, articulated koi fish with watercolor ripples, floating lotus petals, and a hanko seal. |
 | [**Tokyo Rain**](#tokyo-rain) | Shibuya Rainy Night / Golden Hour Balcony | `/skin tokyo-rain` | Rain-streaked glass over Shibuya neon bokeh with a sleeping calico cat, steaming ramen bowl, and neon cassette deck. |
+| [**Windows XP**](#windows-xp) | Royale Noir / Luna Blue (+ Olive & Silver) | `/skin windows-xp` | Classic Bliss hills, glossy XP titlebar & Start taskbar with live clock, and interactive Clippy with eye tracking and tips. |
 
 ---
 
@@ -55,12 +56,12 @@ Requires **Hermes Desktop `0.22.2` or later**. Each folder in this repository is
 > **Tip:** If the CLI asks whether to enable the agent-side plugin, either choice is fine — these are Desktop-only themes with no agent tools, hooks, or middleware.
 
 <details>
-<summary><strong>Want to install all 8 themes at once?</strong></summary>
+<summary><strong>Want to install all 9 themes at once?</strong></summary>
 
 <br />
 
 ```sh
-for theme in hermes-abyss hermes-luffy hermes-hyperspace hermes-magi hermes-tek hermes-grace hermes-sumie-koi hermes-tokyo-rain; do
+for theme in hermes-abyss hermes-luffy hermes-hyperspace hermes-magi hermes-tek hermes-grace hermes-sumie-koi hermes-tokyo-rain hermes-xp; do
   hermes plugins install "NeoAiLabs/hermes-themes/$theme"
 done
 ```
@@ -226,6 +227,24 @@ hermes plugins install NeoAiLabs/hermes-themes/hermes-tokyo-rain
 ```
 ```text
 /skin tokyo-rain
+```
+
+---
+
+### Windows XP
+
+> Authentic 2001 Windows XP nostalgia over the classic rolling **Bliss** hills (sunlit **Luna Blue** by day, starry moonlit **Royale Noir** by night) with desktop icons, Tahoma chrome, and a glossy green **start** taskbar with a live system tray clock. Your message box wears an authentic glossy XP titlebar (`_` makes Clippy peek, `□` cycles **Luna Blue**, **Olive Green**, and **Silver Metallic** live, `×` triggers a fake warning), while interactive **Clippy** tracks your cursor with real-time eyes, scribbles with a pencil as you type, pops a glowing lightbulb on **Enter**, cycles Office Assistant tricks on click, and tangles into a dizzy pretzel if swiped.
+
+[![Windows XP preview](hermes-xp/assets/catalog-banner.png)](hermes-xp/README.md)
+
+- **Modes:** Luna Blue · Olive Green · Silver Metallic (Light) · Royale Noir (Dark)
+- **Full details:** [`hermes-xp/README.md`](hermes-xp/README.md)
+
+```sh
+hermes plugins install NeoAiLabs/hermes-themes/hermes-xp
+```
+```text
+/skin windows-xp
 ```
 
 ---

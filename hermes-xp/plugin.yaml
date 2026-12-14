@@ -1,0 +1,11 @@
+name: windows-xp
+version: "0.1.0"
+description: "An authentic Windows XP theme for Hermes Desktop: rolling Bliss hills (Luna Blue by day, Royale Noir by night), glossy XP titlebars, beveled controls, classic Start taskbar with live system tray clock, switchable Luna Blue / Olive Green / Silver color schemes, and an interactive Clippy Office Assistant perched atop your message box with real-time eye tracking, contextual tips, and classic animations."
+author: NeoAiLabs
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

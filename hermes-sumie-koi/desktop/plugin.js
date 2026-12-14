@@ -715,7 +715,7 @@ function createStage(initialState) {
   const updateLedge = () => {
     const covered = root.hasAttribute('data-route-covered')
     landing = !covered && document.querySelector(EMPTY_MARK) !== null
-    targetDim = landing ? 1 : dark ? 0.25 : 0.28
+    targetDim = landing ? 1 : dark ? 0.25 : 0.82
 
     let found = null
     if (!covered) {
@@ -1451,10 +1451,19 @@ function createStage(initialState) {
       ctx.restore()
     }
 
-    // 1. Soft underwater pond-depth drop shadow offset below fish
-    if (shadowAtlasImg) {
-      drawWarpedPass(shadowAtlasImg, 8, 14, dark ? 0.42 : 0.15)
+    // 1. Soft unbroken curved watercolor pond-depth drop shadow along the koi spine (no segment overlap banding!)
+    ctx.save()
+    ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
+    ctx.strokeStyle = dark ? 'rgba(4, 6, 12, 0.28)' : 'rgba(44, 38, 30, 0.11)'
+    ctx.lineWidth = Math.max(10, drawW * 0.26)
+    ctx.beginPath()
+    ctx.moveTo(nodes[0].x + 7, nodes[0].y + 13)
+    for (let i = 1; i < nodes.length - 1; i++) {
+      ctx.lineTo(nodes[i].x + 7, nodes[i].y + 13)
     }
+    ctx.stroke()
+    ctx.restore()
 
     // 2. Real hand-painted watercolor koi undulating along its articulated spine!
     drawWarpedPass(atlasImg, 0, 0, dark ? 0.94 : 0.96)
