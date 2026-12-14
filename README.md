@@ -7,7 +7,7 @@
   Every theme supports **Dark & Light modes**, reacts smoothly to typing and clicks, stays lightweight and readable during active chats, and runs **100% offline** with zero network requests.
 
   [![Hermes Desktop](https://img.shields.io/badge/Hermes%20Desktop-%3E%3D0.22.2-1F6FEB?style=flat-square)](https://github.com/NousResearch/hermes-agent)
-  [![Themes](https://img.shields.io/badge/Themes-10-0E8A6D?style=flat-square)](#theme-catalog)
+  [![Themes](https://img.shields.io/badge/Themes-11-0E8A6D?style=flat-square)](#theme-catalog)
   [![Offline](https://img.shields.io/badge/Network%20Requests-Zero-6E40C9?style=flat-square)](#built-for-speed--readability)
   [![License: MIT](https://img.shields.io/badge/License-MIT-D97706?style=flat-square)](LICENSE)
 
@@ -26,6 +26,7 @@
 | [**Bioluminescent Abyss**](#bioluminescent-abyss) | Midnight Trench / Sunlit Reef Shallows | `/skin biolum-abyss` | Volumetric underwater light shafts, pulsing jellyfish, gliding whale, and cursor-reactive plankton boids. |
 | [**Grand Line**](#grand-line) | Moonlit Grand Line / East Blue Day | `/skin grandline` | The Going Merry sailing behind your chat while pixel Luffy patrols your message box — poke him or toss meat. |
 | [**Hyperspace Cockpit**](#hyperspace-cockpit) | Deep Space Bridge / Orbital Flight Deck | `/skin hyperspace-warp` | Typing-driven 3D warp starfield, Enter hyperspace jump, and a starfighter zapping asteroids above the composer. |
+| [**Kame House**](#kame-house) | Starlit Island Night / Tropical Day | `/skin kame-house` | Kid Goku cruising on Nimbus (click to loop or toss food), thinking-charged Kamehameha beam, 7 Dragon Balls + Radar, and Shenron summon. |
 | [**MAGI Tactical HUD**](#magi-tactical-hud) | NERV Command / MAGI Lab Blueprint | `/skin magi-hud` | Rotating MELCHIOR/BALTHASAR/CASPER topology rings, live typing `SYNC RATIO` bars, and Enter AT-Field shockwaves. |
 | [**Nous Teknium**](#nous-teknium) | Obsidian Verdant / Nous Research Blueprint | `/skin nous-teknium` | Rotating Nous Research seal over a neural loss horizon while Teknium guards the composer with optic laser zaps. |
 | [**Serial Experiments Lain**](#serial-experiments-lain) | Layer 01: Night Wired / Layer 02: Overcast Morning | `/skin lain-wired` | Lain's 90s cel-anime bedroom with Bear Pyjama Lain, a draggable Teddy Bear she hugs, live Copland OS NAVI, pulsing cables, cryptic CRTs, and a hidden Protocol 7 Wired mode. |
@@ -57,12 +58,12 @@ Requires **Hermes Desktop `0.22.2` or later**. Each folder in this repository is
 > **Tip:** If the CLI asks whether to enable the agent-side plugin, either choice is fine — these are Desktop-only themes with no agent tools, hooks, or middleware.
 
 <details>
-<summary><strong>Want to install all 10 themes at once?</strong></summary>
+<summary><strong>Want to install all 11 themes at once?</strong></summary>
 
 <br />
 
 ```sh
-for theme in hermes-abyss hermes-luffy hermes-hyperspace hermes-magi hermes-tek hermes-lain hermes-grace hermes-sumie-koi hermes-tokyo-rain hermes-xp; do
+for theme in hermes-abyss hermes-luffy hermes-hyperspace hermes-kame-house hermes-magi hermes-tek hermes-lain hermes-grace hermes-sumie-koi hermes-tokyo-rain hermes-xp; do
   hermes plugins install "NeoAiLabs/hermes-themes/$theme"
 done
 ```
@@ -138,6 +139,24 @@ hermes plugins install NeoAiLabs/hermes-themes/hermes-hyperspace
 ```
 ```text
 /skin hyperspace-warp
+```
+
+---
+
+### Kame House
+
+> Bring Master Roshi's tropical island to Hermes Desktop in crisp 2K Day & Night art. **Kid Goku** cruises across the sky on the Flying Nimbus (click him for a loop-de-loop, or click empty sky to toss spinning anime meat & onigiri for him to zoom after and eat), hovers above your message box to charge and fire a full-sky **Kamehameha** whenever Hermes thinks, and joins you in hunting **7 collectible Dragon Balls** tracked live on **Bulma's Dragon Radar** to trigger a full-screen **Shenron** summoning storm — plus 4 switchable Dragon Ball accent palettes.
+
+[![Kame House preview](hermes-kame-house/assets/catalog-banner.png)](hermes-kame-house/README.md)
+
+- **Modes:** Starlit Island Night (Dark) · Tropical Day (Light) · 4 Accents (Nimbus Gold, Kamehameha Blue, Shenron Emerald, Kame House Pink)
+- **Full details:** [`hermes-kame-house/README.md`](hermes-kame-house/README.md)
+
+```sh
+hermes plugins install NeoAiLabs/hermes-themes/hermes-kame-house
+```
+```text
+/skin kame-house
 ```
 
 ---
