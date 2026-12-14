@@ -7,7 +7,7 @@
   Every theme supports **Dark & Light modes**, reacts smoothly to typing and clicks, stays lightweight and readable during active chats, and runs **100% offline** with zero network requests.
 
   [![Hermes Desktop](https://img.shields.io/badge/Hermes%20Desktop-%3E%3D0.22.2-1F6FEB?style=flat-square)](https://github.com/NousResearch/hermes-agent)
-  [![Themes](https://img.shields.io/badge/Themes-9-0E8A6D?style=flat-square)](#theme-catalog)
+  [![Themes](https://img.shields.io/badge/Themes-10-0E8A6D?style=flat-square)](#theme-catalog)
   [![Offline](https://img.shields.io/badge/Network%20Requests-Zero-6E40C9?style=flat-square)](#built-for-speed--readability)
   [![License: MIT](https://img.shields.io/badge/License-MIT-D97706?style=flat-square)](LICENSE)
 
@@ -28,6 +28,7 @@
 | [**Hyperspace Cockpit**](#hyperspace-cockpit) | Deep Space Bridge / Orbital Flight Deck | `/skin hyperspace-warp` | Typing-driven 3D warp starfield, Enter hyperspace jump, and a starfighter zapping asteroids above the composer. |
 | [**MAGI Tactical HUD**](#magi-tactical-hud) | NERV Command / MAGI Lab Blueprint | `/skin magi-hud` | Rotating MELCHIOR/BALTHASAR/CASPER topology rings, live typing `SYNC RATIO` bars, and Enter AT-Field shockwaves. |
 | [**Nous Teknium**](#nous-teknium) | Obsidian Verdant / Nous Research Blueprint | `/skin nous-teknium` | Rotating Nous Research seal over a neural loss horizon while Teknium guards the composer with optic laser zaps. |
+| [**Serial Experiments Lain**](#serial-experiments-lain) | Layer 01: Night Wired / Layer 02: Overcast Morning | `/skin lain-wired` | Lain's 90s cel-anime bedroom with Bear Pyjama Lain, a draggable Teddy Bear she hugs, live Copland OS NAVI, pulsing cables, cryptic CRTs, and a hidden Protocol 7 Wired mode. |
 | [**Site of Grace**](#site-of-grace) | Twilight Sanctuary / Erdtree Dawn | `/skin site-of-grace` | Swirling golden Site of Grace before gothic ruins, curving typing guidance wisps, and a golden Enter rune shimmer. |
 | [**Sumi-e Koi**](#sumi-e-koi) | Midnight Sumi Pond / Washi Ink Wash | `/skin sumie-koi` | Misty ink-wash mountains, articulated koi fish with watercolor ripples, floating lotus petals, and a hanko seal. |
 | [**Tokyo Rain**](#tokyo-rain) | Shibuya Rainy Night / Golden Hour Balcony | `/skin tokyo-rain` | Rain-streaked glass over Shibuya neon bokeh with a sleeping calico cat, steaming ramen bowl, and neon cassette deck. |
@@ -56,12 +57,12 @@ Requires **Hermes Desktop `0.22.2` or later**. Each folder in this repository is
 > **Tip:** If the CLI asks whether to enable the agent-side plugin, either choice is fine — these are Desktop-only themes with no agent tools, hooks, or middleware.
 
 <details>
-<summary><strong>Want to install all 9 themes at once?</strong></summary>
+<summary><strong>Want to install all 10 themes at once?</strong></summary>
 
 <br />
 
 ```sh
-for theme in hermes-abyss hermes-luffy hermes-hyperspace hermes-magi hermes-tek hermes-grace hermes-sumie-koi hermes-tokyo-rain hermes-xp; do
+for theme in hermes-abyss hermes-luffy hermes-hyperspace hermes-magi hermes-tek hermes-lain hermes-grace hermes-sumie-koi hermes-tokyo-rain hermes-xp; do
   hermes plugins install "NeoAiLabs/hermes-themes/$theme"
 done
 ```
@@ -173,6 +174,24 @@ hermes plugins install NeoAiLabs/hermes-themes/hermes-tek
 ```
 ```text
 /skin nous-teknium
+```
+
+---
+
+### Serial Experiments Lain
+
+> Step into Lain Iwakura's 1990s cel-anime bedroom with stacked Copland OS NAVI racks, humming Japanese power lines, and pulsing electrical cables that stream cyan & amber data toward your composer as you type. **Bear Pyjama Lain** swings her legs atop your message box (watching you type, dozing off when idle, and walking over to hug her **Draggable Teddy Bear** when clicked), flanked by a live **NAVI Computer** showing token & tool telemetry, a cryptic **CRT Monitor**, and a hidden **Protocol 7** symbol that transforms the entire desktop into **The Wired**.
+
+[![Serial Experiments Lain preview](hermes-lain/assets/catalog-banner.png)](hermes-lain/README.md)
+
+- **Modes:** Layer 01: Night Wired (Dark) · Layer 02: Overcast Morning (Light)
+- **Full details:** [`hermes-lain/README.md`](hermes-lain/README.md)
+
+```sh
+hermes plugins install NeoAiLabs/hermes-themes/hermes-lain
+```
+```text
+/skin lain-wired
 ```
 
 ---

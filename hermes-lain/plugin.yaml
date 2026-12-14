@@ -1,0 +1,11 @@
+name: lain-wired
+version: "0.1.0"
+description: "An atmospheric 1990s cel-anime Serial Experiments Lain theme for Hermes Desktop (Layer 01: Night Wired dark mode & Layer 02: Overcast Morning light mode) with Bear Pyjama Lain, a draggable Teddy Bear she walks over to hug, a live Copland OS NAVI desktop unit, pulsing electrical cables & 60Hz power lines, cryptic CRT monitors, and a hidden Protocol 7 symbol that transforms the entire desktop into The Wired."
+author: NeoAiLabs
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []
