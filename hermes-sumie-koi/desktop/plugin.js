@@ -2282,32 +2282,69 @@ function createStage(initialState) {
 
   /* ── Main Animation Loop ───────────────────────────────────────────────── */
 
-  const frame = now => {
+  let inFrame = false
+  let loopGen = 0
+
+  const stopLoop = () => {
+    loopGen += 1
+    cancelAnimationFrame(raf)
     raf = 0
-    if (destroyed || !running || !active) return
+    lastFrame = 0
+    lastBgDraw = 0
+  }
 
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000))
-    lastFrame = now
-    clock += dt
-    dimLevel += (targetDim - dimLevel) * (1 - Math.exp(-dt / 0.25))
+  const scheduleFrame = () => {
+    if (destroyed || !running || !active || raf || inFrame) return
+    const gen = loopGen
+    raf = requestAnimationFrame(now => frame(now, gen))
+  }
 
-    stepBackground(dt)
-    stepForeground(dt)
-
-    const needsFastBg = Math.abs(dimLevel - targetDim) > 0.01 || floatingPetals.length > 0 || ripples.length > 0
-    if (needsFastBg || now - lastBgDraw >= 1000 / SUMIE.bgFps - 2) {
-      lastBgDraw = now
-      paintBackground()
+  const frame = (now, gen) => {
+    if (gen !== loopGen) return
+    raf = 0
+    if (destroyed || !running || !active) {
+      lastFrame = 0
+      lastBgDraw = 0
+      return
     }
-    paintForeground()
+    if (lastFrame && now <= lastFrame) {
+      scheduleFrame()
+      return
+    }
 
-    raf = requestAnimationFrame(frame)
+    const dt = lastFrame ? Math.min(0.05, (now - lastFrame) / 1000) : 1 / 60
+    lastFrame = now
+    inFrame = true
+    try {
+      clock += dt
+      dimLevel += (targetDim - dimLevel) * (1 - Math.exp(-dt / 0.25))
+
+      stepBackground(dt)
+      stepForeground(dt)
+
+      const needsFastBg = Math.abs(dimLevel - targetDim) > 0.01 || floatingPetals.length > 0 || ripples.length > 0
+      if (!lastBgDraw || needsFastBg || now - lastBgDraw >= 1000 / SUMIE.bgFps - 2) {
+        lastBgDraw = now
+        paintBackground()
+      }
+      paintForeground()
+    } finally {
+      inFrame = false
+    }
+
+    if (gen === loopGen && !destroyed && running && active) {
+      scheduleFrame()
+    } else if (!active) {
+      lastFrame = 0
+      lastBgDraw = 0
+    }
   }
 
   const ensureLoop = () => {
-    if (!destroyed && running && active && !raf) {
-      lastFrame = performance.now()
-      raf = requestAnimationFrame(frame)
+    if (!destroyed && running && active && !raf && !inFrame) {
+      lastFrame = 0
+      lastBgDraw = 0
+      scheduleFrame()
     }
   }
 
@@ -2319,11 +2356,12 @@ function createStage(initialState) {
   }
 
   const play = () => {
-    cancelAnimationFrame(raf)
+    stopLoop()
     clearInterval(idleTimer)
-    raf = idleTimer = 0
+    idleTimer = 0
     running = !motion.matches && !document.hidden
     active = animateEnabled && running
+    if (running && focused) seen = performance.now()
 
     renderStill()
 
@@ -2332,7 +2370,8 @@ function createStage(initialState) {
         const now = performance.now()
         updateLedge()
         checkPresence(now)
-        if (active && !raf) ensureLoop()
+        if (!active && raf) stopLoop()
+        else if (active && !raf) ensureLoop()
       }, 280)
       ensureLoop()
     }
@@ -2435,7 +2474,7 @@ function createStage(initialState) {
     },
     destroy() {
       destroyed = true
-      cancelAnimationFrame(raf)
+      stopLoop()
       clearInterval(idleTimer)
       sizes.disconnect()
       window.removeEventListener('resize', resize)

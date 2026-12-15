@@ -2926,39 +2926,73 @@ function createStage(initialState) {
     paintFront()
   }
 
-  const tick = now => {
+  let inFrame = false
+  let loopGen = 0
+
+  const stopLoop = () => {
+    loopGen += 1
+    cancelAnimationFrame(raf)
     raf = 0
-    if (destroyed || !running) return
+    lastFrame = 0
+    lastBgDraw = 0
+  }
 
-    const dt = clamp(lastFrame ? (now - lastFrame) / 1000 : 1 / 60, 0.001, 0.08)
-    lastFrame = now
-    clock += dt
+  const scheduleTick = () => {
+    if (destroyed || !running || !active || raf || inFrame) return
+    const gen = loopGen
+    raf = requestAnimationFrame(now => tick(now, gen))
+  }
 
-    dimLevel = lerp(dimLevel, targetDim, Math.min(1, dt * 6.5))
-
-    const bgInterval = 1000 / LAIN.fps
-    if (now - lastBgDraw >= bgInterval || lastBgDraw === 0) {
-      const bgDt = lastBgDraw ? Math.min(0.1, (now - lastBgDraw) / 1000) : dt
-      lastBgDraw = now
-      updateBack(bgDt)
-      paintBack()
+  const tick = (now, gen) => {
+    if (gen !== loopGen) return
+    raf = 0
+    if (destroyed || !running || !active) {
+      lastFrame = 0
+      lastBgDraw = 0
+      return
+    }
+    if (lastFrame && now <= lastFrame) {
+      scheduleTick()
+      return
     }
 
-    updateFront(dt)
-    paintFront()
+    const dt = lastFrame ? Math.min(0.05, (now - lastFrame) / 1000) : 1 / 60
+    lastFrame = now
+    inFrame = true
+    try {
+      clock += dt
 
-    checkPresence(now)
-    if (active) {
-      raf = requestAnimationFrame(tick)
-    } else {
+      dimLevel = lerp(dimLevel, targetDim, Math.min(1, dt * 6.5))
+
+      const bgInterval = 1000 / LAIN.fps
+      if (now - lastBgDraw >= bgInterval || lastBgDraw === 0) {
+        const bgDt = lastBgDraw ? Math.min(0.08, (now - lastBgDraw) / 1000) : dt
+        lastBgDraw = now
+        updateBack(bgDt)
+        paintBack()
+      }
+
+      updateFront(dt)
+      paintFront()
+
+      checkPresence(now)
+    } finally {
+      inFrame = false
+    }
+
+    if (gen === loopGen && !destroyed && running && active) {
+      scheduleTick()
+    } else if (!active) {
       lastFrame = 0
+      lastBgDraw = 0
     }
   }
 
   const ensureLoop = () => {
-    if (!raf && running && active && !destroyed) {
+    if (!raf && !inFrame && running && active && !destroyed) {
       lastFrame = 0
-      raf = requestAnimationFrame(tick)
+      lastBgDraw = 0
+      scheduleTick()
     }
   }
 
@@ -2967,10 +3001,7 @@ function createStage(initialState) {
     running = canRun
     clearInterval(idleTimer)
     idleTimer = 0
-    cancelAnimationFrame(raf)
-    raf = 0
-    lastFrame = 0
-    lastBgDraw = 0
+    stopLoop()
 
     updateLedge()
     pollTelemetry()
@@ -2980,12 +3011,14 @@ function createStage(initialState) {
     }
 
     active = true
+    if (focused) seen = performance.now()
     idleTimer = setInterval(() => {
       const now = performance.now()
       updateLedge()
       pollTelemetry()
       checkPresence(now)
-      if (active && !raf) ensureLoop()
+      if (!active && raf) stopLoop()
+      else if (active && !raf) ensureLoop()
     }, 300)
     ensureLoop()
   }
@@ -3086,7 +3119,7 @@ function createStage(initialState) {
     },
     destroy() {
       destroyed = true
-      cancelAnimationFrame(raf)
+      stopLoop()
       clearInterval(idleTimer)
       sizes.disconnect()
       delete root.dataset.lainWired
